@@ -1,6 +1,6 @@
 const express = require("express");
 const router = express.Router();
-const valentineController = require("../controllers/valentine.Controller");
+const valentineController = require("../controllers/valentine.controller");
 
 router.post("/", valentineController.createValentine);
 router.get("/:code", valentineController.fetchValentine);
