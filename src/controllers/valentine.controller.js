@@ -121,6 +121,22 @@ exports.respondValentine = async (req, res) => {
   }
 };
 
+// Get valentine result by ID
+exports.getValentineResult = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const valentine = await Valentine.findById(id);
+    
+    if (!valentine) {
+      return res.status(404).json({ error: 'Valentine not found' });
+    }
+    
+    res.json(valentine);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
+
 exports.fetchResult = async (req, res) => {
   try {
     const { code } = req.params; // 1. Extract the code from URL

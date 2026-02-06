@@ -7,6 +7,7 @@ router.post("/", valentineController.createValentine);
 router.get("/:code", valentineController.fetchValentine);
 router.post("/:code/respond", valentineController.respondValentine);
 router.get("/:code/result", valentineController.fetchResult);
+router.get('/:id/result', valentineController.getValentineResult);
 
 
 
