@@ -1,0 +1,17 @@
+const express = require("express");
+const cors = require("cors");
+const valentineRoutes = require("./routes/valentine.routes");
+
+const app = express();
+
+app.use(cors());
+app.use(express.json());
+
+app.get("/health", (req, res) => {
+  res.status(200).json({ status: "OK" });
+});
+
+// Valentine routes
+app.use("/valentines", valentineRoutes);
+
+module.exports = app;
