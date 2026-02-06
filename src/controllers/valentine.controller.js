@@ -1,6 +1,15 @@
 const Valentine = require("../models/valentine.model");
 const generateUniqueCode = require("../utils/generateCode.utils");
 
+exports.getAllValentines = async (req, res) => {
+  try {
+    const valentines = await Valentine.find();
+    res.json(valentines);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
+
 exports.createValentine = async (req, res) => {
   try {
     const { senderName, receiverName, message, anonymous } = req.body;
